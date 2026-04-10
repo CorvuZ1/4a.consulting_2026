@@ -1,1 +1,1 @@
-export { HomePage as default } from "~/pages/home/home";
+export { HomePage as default } from "~/views/home/home";
