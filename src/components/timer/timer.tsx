@@ -4,6 +4,8 @@ import { cn } from "~/utils/cn";
 import { Container } from "~/components/container/container";
 import { Icon } from "~/components/icon/icon";
 import { useEffect, useState } from "react";
+import { useAppDispatch, useAppSelector } from "~/hooks/store";
+import { setIsTimerDone } from "~/store/slices/app-slice";
 
 export interface TimerProps {
   className?: string;
@@ -11,6 +13,7 @@ export interface TimerProps {
 
 export const Timer = (props: TimerProps) => {
   const { className } = props;
+  const dispatch = useAppDispatch();
 
   const INITIAL_SECONDS = 120;
   const WARNING_THRESHOLD = 30;
@@ -19,7 +22,10 @@ export const Timer = (props: TimerProps) => {
   const [isWarning, setIsWarning] = useState(false);
 
   useEffect(() => {
-    if (secondsLeft <= 0) return;
+    if (secondsLeft <= 0) {
+      dispatch(setIsTimerDone(true));
+      return;
+    }
 
     const timer = setInterval(() => {
       setSecondsLeft((prev) => {

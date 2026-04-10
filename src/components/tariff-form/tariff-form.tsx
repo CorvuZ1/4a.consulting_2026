@@ -7,6 +7,7 @@ import { Button } from "../button/button";
 import { TariffCard } from "../tariff-card/tariff-card";
 import { TariffList } from "../tariff-list/tariff-list";
 import { cn } from "~/utils/cn";
+import { useState } from "react";
 
 export interface TariffFormProps {
   className?: string;
@@ -44,6 +45,19 @@ const itemsA = [
 export const TariffForm = (props: TariffFormProps) => {
   const { className } = props;
 
+  const [data, setData] = useState<any>({
+    tariff: 0,
+    agreement: false,
+  });
+
+  const changeCheckbox = (checked: boolean) => {
+    setData((prev) => ({ ...prev, agreement: checked }));
+  };
+
+  const changeTariff = (index: number) => {
+    setData((prev) => ({ ...prev, tariff: index }));
+  };
+
   return (
     <form
       className={cn(
@@ -64,12 +78,12 @@ export const TariffForm = (props: TariffFormProps) => {
         <TariffList
           className="mb-2.5 xs:mb-3 lg:mb-5"
           items={itemsA}
-          renderItem={({ item, isActive }) => (
+          renderItem={({ item, index }) => (
             <TariffCard
               className="h-full"
-              onSelect={() => {}}
+              onSelect={() => changeTariff(index)}
               {...item}
-              isActive={isActive}
+              isActive={data.tariff === index}
             />
           )}
         />
@@ -80,11 +94,11 @@ export const TariffForm = (props: TariffFormProps) => {
           </p>
         </Warning>
         <Checkbox
-          className="mb-4 xs:mb-5 max-w-135"
-          checked
-          onChange={() => {}}
+          onChange={changeCheckbox}
+          className="mb-4 xs:mb-5"
+          checked={data.agreement}
           text={
-            <p>
+            <p className="max-w-135">
               Я согласен с{" "}
               <a href="#" className="underline">
                 офертой рекуррентных платежей

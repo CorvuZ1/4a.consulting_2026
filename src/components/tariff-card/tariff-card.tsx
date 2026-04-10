@@ -1,4 +1,5 @@
 import { KeyboardEvent } from "react";
+import { useAppDispatch, useAppSelector } from "~/hooks/store";
 import { calcPercent } from "~/utils/calcPercent";
 import { cn } from "~/utils/cn";
 import { formatPrice } from "~/utils/formatPrice";
@@ -30,20 +31,25 @@ export const TariffCard = (props: TariffCardProps) => {
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
       onSelect();
     }
   };
+
+  const isTimerFinish = useAppSelector((state) => state.isTimerFinish);
+
+  const currentPrice = isTimerFinish ? formatPrice(fullPrice) : formatPrice(price);
 
   const isShowFullPrice = price !== fullPrice;
   const isShowTopPart = isBest || isShowFullPrice;
 
   const borderStyles =
-    "before:absolute before:left-0 before:-z-1 before:bg-card-background before:inset-0.5 before:card-squircle";
+    "before:duration-200 before:absolute before:left-0 before:-z-1 before:bg-card-background before:inset-0.5 before:card-squircle";
 
   return (
     <div
       className={cn(
-        "bg-primary-border flex gap-x-3.5 justify-between p-5 card-squircle items-center relative xs:pl-7.5 xs:pr-5.5 xs:py-5.5 sm:flex-col sm:gap-y-3 lg:gap-10 lg:pt-17.5 lg:px-4.5 lg:pb-8.5",
+        "cursor-pointer bg-primary-border flex gap-x-3.5 justify-between p-5 card-squircle items-center relative xs:pl-7.5 xs:pr-5.5 xs:py-5.5 sm:flex-col sm:gap-y-3 lg:gap-10 lg:pt-17.5 lg:px-4.5 lg:pb-8.5 hover:before:bg-card-hover-background focus-visible:before:bg-card-hover-background",
         borderStyles,
         isActive && "bg-accent",
         isBest && "lg:flex-row lg:justify-center lg:pt-8.5 lg:pb-7.5",
@@ -90,10 +96,15 @@ export const TariffCard = (props: TariffCardProps) => {
             isActive && "text-accent"
           )}
         >
-          {formatPrice(price)}&nbsp;{currency}
+          {currentPrice}
         </div>
         {isShowFullPrice && (
-          <div className="justify-self-end text-full-price-text line-through text-3xs leading-[120%] xs:text-2xs xl:text-lg lg:pt-1">
+          <div
+            className={cn(
+              "justify-self-end text-full-price-text line-through text-3xs leading-[120%] xs:text-2xs xl:text-lg lg:pt-1 scale duration-500",
+              isTimerFinish && "scale-0 h-0 w-0 p-0"
+            )}
+          >
             {formatPrice(fullPrice)}&nbsp;{currency}
           </div>
         )}

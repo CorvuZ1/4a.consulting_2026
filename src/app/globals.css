@@ -19,10 +19,12 @@
   --_gray-5: #dcdcdc;
   --_gray-6: #2d3233;
   --_gray-7: #606566;
+  --_gray-8: #464a4b;
   --_red-2: #ff364a;
 
   --color-app-background: var(--_black-1);
   --color-card-background: var(--_black-2);
+  --color-card-hover-background: var(--_gray-8);
   --color-accent: var(--_orange);
   --color-accent-flash: var(--_light-orange);
   --color-timer-background: var(--_green);
