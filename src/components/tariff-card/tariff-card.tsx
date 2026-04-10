@@ -49,7 +49,7 @@ export const TariffCard = (props: TariffCardProps) => {
   return (
     <div
       className={cn(
-        "cursor-pointer bg-primary-border flex gap-x-3.5 justify-between p-5 card-squircle items-center relative xs:pl-7.5 xs:pr-5.5 xs:py-5.5 sm:flex-col sm:gap-y-3 lg:gap-10 lg:pt-17.5 lg:px-4.5 lg:pb-8.5 hover:before:bg-card-hover-background focus-visible:before:bg-card-hover-background",
+        "cursor-pointer bg-primary-border flex gap-x-3.5 justify-between p-5 card-squircle items-center relative xs:pl-7.5 xs:pr-5.5 xs:py-5.5 sm:flex-col sm:gap-y-3 lg:gap-10 lg:pt-17.5 lg:px-4.5 lg:pb-8.5 hover:before:bg-card-hover-background focus-visible:before:bg-card-hover-background focus:outline-0",
         borderStyles,
         isActive && "bg-accent",
         isBest && "lg:flex-row lg:justify-center lg:pt-8.5 lg:pb-7.5",
@@ -93,10 +93,11 @@ export const TariffCard = (props: TariffCardProps) => {
         <div
           className={cn(
             "text-3xl font-semibold leading-[100%] text-primary-text xs:text-5xl xl:text-7xl",
-            isActive && "text-accent"
+            isActive && "text-accent",
+            isBest && "lg:text-right"
           )}
         >
-          {currentPrice}
+          {currentPrice}&nbsp;{currency}
         </div>
         {isShowFullPrice && (
           <div

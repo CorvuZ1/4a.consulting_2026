@@ -8,10 +8,11 @@ export interface CheckboxProps {
   text?: ReactNode;
   onChange: (checked: boolean) => void;
   checked: boolean;
+  hasError?: boolean;
 }
 
 export const Checkbox = (props: CheckboxProps) => {
-  const { className, text, onChange, checked } = props;
+  const { className, text, onChange, checked, hasError } = props;
 
   const onInputChange = (event: ChangeEvent<HTMLInputElement>) => {
     onChange(event.target.checked);
@@ -29,6 +30,7 @@ export const Checkbox = (props: CheckboxProps) => {
           className={cn(
             "w-0 h-0 relative cursor-pointer",
             checkMarkStyles,
+            hasError && "before:border-attention",
             checked && "after:visible"
           )}
           checked={checked}

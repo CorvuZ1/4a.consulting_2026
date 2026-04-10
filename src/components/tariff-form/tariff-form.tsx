@@ -7,55 +7,57 @@ import { Button } from "../button/button";
 import { TariffCard } from "../tariff-card/tariff-card";
 import { TariffList } from "../tariff-list/tariff-list";
 import { cn } from "~/utils/cn";
-import { useState } from "react";
+import { SubmitEvent, use, useEffect, useMemo, useState } from "react";
+import { TariffResponse } from "~/services/tariffs";
 
 export interface TariffFormProps {
   className?: string;
+  tariffsPromise: Promise<TariffResponse[]>;
 }
-const itemsA = [
-  {
-    period: "Навсегда",
-    price: 5990,
-    fullPrice: 18990,
-    text: "Для тех, кто хочет всегда быть в форме и поддерживать здоровье",
-    isBest: true,
-  },
-  {
-    period: "Навсегда",
-    price: 1990,
-    fullPrice: 1890,
-    text: "Всегда быть в форме",
-    isBest: false,
-  },
-  {
-    period: "Навсегда",
-    price: 5990,
-    fullPrice: 18990,
-    text: "Всегда быть в формеВсегда быть",
-    isBest: false,
-  },
-  {
-    period: "Навсегда",
-    price: 5990,
-    fullPrice: 18990,
-    text: "Всегда быть в форме",
-    isBest: false,
-  },
-];
-export const TariffForm = (props: TariffFormProps) => {
-  const { className } = props;
 
-  const [data, setData] = useState<any>({
-    tariff: 0,
-    agreement: false,
+export const TariffForm = (props: TariffFormProps) => {
+  const { className, tariffsPromise } = props;
+
+  const tariffs = use(tariffsPromise);
+
+  useEffect(() => {
+    alert("В api дублируется id тарифов");
+  }, []);
+
+  const sortedTariffs = useMemo(() => {
+    return [...tariffs].sort((a, b) => {
+      if (a.is_best && !b.is_best) return -1;
+      if (!a.is_best && b.is_best) return 1;
+      return 0;
+    });
+  }, [tariffs]);
+
+  const [data, setData] = useState<{
+    tariff: null | string;
+    agreement: boolean;
+  }>(() => {
+    return {
+      tariff: sortedTariffs[0].id,
+      agreement: false,
+    };
   });
+  const [isDirty, setIsDirty] = useState<boolean>(false);
 
   const changeCheckbox = (checked: boolean) => {
     setData((prev) => ({ ...prev, agreement: checked }));
   };
 
-  const changeTariff = (index: number) => {
-    setData((prev) => ({ ...prev, tariff: index }));
+  const changeTariff = (id: string) => {
+    setData((prev) => ({ ...prev, tariff: id }));
+  };
+
+  const sendData = (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsDirty(true);
+
+    if (data.agreement) {
+      alert("done");
+    }
   };
 
   return (
@@ -64,6 +66,7 @@ export const TariffForm = (props: TariffFormProps) => {
         "md:grid md:grid-cols-[380px_1fr] md:gap-x-22 lg:items-center",
         className
       )}
+      onSubmit={sendData}
       data-component="tariff-form"
     >
       <Image
@@ -77,13 +80,18 @@ export const TariffForm = (props: TariffFormProps) => {
       <div>
         <TariffList
           className="mb-2.5 xs:mb-3 lg:mb-5"
-          items={itemsA}
+          items={sortedTariffs}
           renderItem={({ item, index }) => (
             <TariffCard
-              className="h-full"
-              onSelect={() => changeTariff(index)}
-              {...item}
-              isActive={data.tariff === index}
+              key={index}
+              className={cn("h-full", item.is_best && "col-span-full")}
+              onSelect={() => changeTariff(item.id)}
+              isActive={data.tariff === item.id}
+              period={item.period}
+              fullPrice={item.full_price}
+              price={item.price}
+              text={item.text}
+              isBest={item.is_best}
             />
           )}
         />
@@ -94,6 +102,7 @@ export const TariffForm = (props: TariffFormProps) => {
           </p>
         </Warning>
         <Checkbox
+          hasError={!data.agreement && isDirty}
           onChange={changeCheckbox}
           className="mb-4 xs:mb-5"
           checked={data.agreement}

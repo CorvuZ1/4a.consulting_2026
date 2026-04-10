@@ -1,6 +1,4 @@
-"use client";
-
-import { ReactNode, useState } from "react";
+import { ReactNode } from "react";
 import { cn } from "~/utils/cn";
 
 export interface TariffListProps<T> {
@@ -20,16 +18,7 @@ export const TariffList = <T,>(props: TariffListProps<T>) => {
       )}
       data-component="tariff-list"
     >
-      {items.map((item, index) => (
-        <div
-          className="
-            lg:first:col-span-full
-          "
-          key={index}
-        >
-          {renderItem({ item, index })}
-        </div>
-      ))}
+      {items.map((item, index) => renderItem({ item, index }))}
     </div>
   );
 };

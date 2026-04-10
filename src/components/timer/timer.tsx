@@ -59,7 +59,7 @@ export const Timer = (props: TimerProps) => {
 
   return (
     <div
-      className={cn("bg-timer-background pt-2 pb-4 text-3xs xs:pb-3 lg:pb-4", className)}
+      className={cn("bg-timer-background pt-2 pb-2 text-3xs xs:pb-3 lg:pb-4", className)}
       data-component="timer"
     >
       <Container className="text-center">
@@ -68,7 +68,7 @@ export const Timer = (props: TimerProps) => {
         </div>
         <span
           className={cn(
-            "text-timer leading-[110%] font-raleway text-xl inline-flex items-baseline gap-x-2.5 mx-auto xs:text-4xl lg:text-6xl",
+            "text-timer leading-[110%] font-raleway text-2xl inline-flex items-baseline gap-x-2.5 mx-auto xs:text-4xl lg:text-6xl",
             isWarning && "animate-timer-flashing"
           )}
         >
