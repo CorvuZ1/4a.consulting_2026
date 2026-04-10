@@ -4,7 +4,7 @@ import { cn } from "~/utils/cn";
 import { Container } from "~/components/container/container";
 import { Icon } from "~/components/icon/icon";
 import { useEffect, useState } from "react";
-import { useAppDispatch, useAppSelector } from "~/hooks/store";
+import { useAppDispatch } from "~/hooks/store";
 import { setIsTimerDone } from "~/store/slices/app-slice";
 
 export interface TimerProps {

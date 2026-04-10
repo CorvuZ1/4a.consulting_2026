@@ -1,11 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { Warning } from "../warning/warning";
-import { Checkbox } from "../checkbox/checkbox";
-import { Button } from "../button/button";
-import { TariffCard } from "../tariff-card/tariff-card";
-import { TariffList } from "../tariff-list/tariff-list";
+import { Warning } from "~/components/warning/warning";
+import { Checkbox } from "~/components/checkbox/checkbox";
+import { Button } from "~/components/button/button";
+import { TariffCard } from "~/components/tariff-card/tariff-card";
+import { TariffList } from "~/components/tariff-list/tariff-list";
 import { cn } from "~/utils/cn";
 import { SubmitEvent, use, useEffect, useMemo, useState } from "react";
 import { TariffResponse } from "~/services/tariffs";

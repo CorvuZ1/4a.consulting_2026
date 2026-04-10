@@ -1,5 +1,5 @@
 import { KeyboardEvent } from "react";
-import { useAppDispatch, useAppSelector } from "~/hooks/store";
+import { useAppSelector } from "~/hooks/store";
 import { calcPercent } from "~/utils/calcPercent";
 import { cn } from "~/utils/cn";
 import { formatPrice } from "~/utils/formatPrice";
@@ -103,7 +103,7 @@ export const TariffCard = (props: TariffCardProps) => {
           <div
             className={cn(
               "justify-self-end text-full-price-text line-through text-3xs leading-[120%] xs:text-2xs xl:text-lg lg:pt-1 scale duration-500",
-              isTimerFinish && "scale-0 h-0 w-0 p-0"
+              isTimerFinish && "scale-0 opacity-0"
             )}
           >
             {formatPrice(fullPrice)}&nbsp;{currency}

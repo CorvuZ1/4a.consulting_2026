@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { cn } from "~/utils/cn";
-import { Icon } from "../icon/icon";
+import { Icon } from "~/components/icon/icon";
 
 export interface WarningProps {
   className?: string;
