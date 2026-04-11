@@ -1,9 +1,17 @@
-import { configureStore } from "@reduxjs/toolkit";
+import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import { appSliceReducer } from "./slices/app-slice";
+import { tariffApi } from "./api/tariff-api";
+
+const rootReducer = combineReducers({
+  app: appSliceReducer,
+  [tariffApi.reducerPath]: tariffApi.reducer,
+});
 
 export const makeStore = () => {
   return configureStore({
-    reducer: appSliceReducer,
+    reducer: rootReducer,
+    middleware: (getDefaultMiddleware) =>
+      getDefaultMiddleware().concat(tariffApi.middleware),
   });
 };
 

@@ -36,7 +36,7 @@ export const TariffCard = (props: TariffCardProps) => {
     }
   };
 
-  const isTimerFinish = useAppSelector((state) => state.isTimerFinish);
+  const isTimerFinish = useAppSelector((state) => state.app.isTimerFinish);
 
   const currentPrice = isTimerFinish ? formatPrice(fullPrice) : formatPrice(price);
 

@@ -9,6 +9,7 @@ import { TariffList } from "~/components/tariff-list/tariff-list";
 import { cn } from "~/utils/cn";
 import { SubmitEvent, use, useEffect, useMemo, useState } from "react";
 import { TariffResponse } from "~/services/tariffs";
+import { useSendSelectedTariffMutation } from "~/store/api/tariff-api";
 
 export interface TariffFormProps {
   className?: string;
@@ -17,6 +18,7 @@ export interface TariffFormProps {
 
 export const TariffForm = (props: TariffFormProps) => {
   const { className, tariffsPromise } = props;
+  const [sendSelectedTariff] = useSendSelectedTariffMutation();
 
   const tariffs = use(tariffsPromise);
 
@@ -33,7 +35,7 @@ export const TariffForm = (props: TariffFormProps) => {
   }, [tariffs]);
 
   const [data, setData] = useState<{
-    tariff: null | string;
+    tariff: string;
     agreement: boolean;
   }>(() => {
     return {
@@ -56,7 +58,7 @@ export const TariffForm = (props: TariffFormProps) => {
     setIsDirty(true);
 
     if (data.agreement) {
-      alert("done");
+      sendSelectedTariff(data);
     }
   };
 
