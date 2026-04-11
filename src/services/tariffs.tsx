@@ -8,7 +8,7 @@ export interface TariffResponse {
 }
 
 export const getAllTariffs = async (): Promise<TariffResponse[]> => {
-  const res = await fetch("https://t-core.fit-hub.pro/Test/GetTariffs");
+  const res = await fetch(process.env.NEXT_PUBLIC_API_URL + "/Test/GetTariffs");
 
   if (!res.ok) {
     throw new Error("Failed to fetch data in getAllTariffs");
